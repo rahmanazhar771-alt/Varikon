@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App 1: Ekstrak & Simpan Lot</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#09090b">
+    <link rel="icon" type="image/png" href="./carikon.png">
+    <link rel="apple-touch-icon" href="./carikon.png">
+    <link rel="stylesheet" href="css/index.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <div>
+            <h2>📦 App 1: Ekstrak Kontena</h2>
+            <div class="subtitle">Tema Black & Orange</div>
+        </div>
+        <div class="creator-tag">
+            Created by<br><strong>Rahman Azhar</strong>
+        </div>
+    </div>
+
+    <!-- Butang Pintas ke App 2 -->
+    <div class="nav-link-box">
+        <a href="carian.html">🔍 Buka App 2 (Carian Pantas & Checklist) ➔</a>
+    </div>
+
+    <!-- Import PDF dari phone -->
+    <div class="upload-pdf-box">
+        <label for="pdfInput" class="upload-pdf-label">
+            📁 Pilih Fail PDF dari Phone (Tarik Nombor)
+        </label>
+        <input type="file" id="pdfInput" accept="application/pdf" style="display: none;">
+    </div>
+
+    <textarea id="bulkInput" placeholder="Atau paste teks dari Google Lens / WhatsApp kat sini..."></textarea>
+
+    <div class="btn-group">
+        <button type="button" id="btnExtract" class="btn-primary">🔍 Tapis Nombor</button>
+        <button type="button" id="btnReset" class="btn-danger">Reset</button>
+    </div>
+
+    <!-- Nama Lot & Butang Simpan -->
+    <div class="lot-input-box">
+        <label for="lotNameInput">Nama Lot (Cth: Lot NBCT Pagi / Lot EAE):</label>
+        <input type="text" id="lotNameInput" class="lot-input" placeholder="Taip nama lot kat sini...">
+        <button type="button" id="btnSaveLot" class="btn-save btn-save-full">💾 Simpan ke Memori Lot (Sync ke App 2)</button>
+    </div>
+
+    <div class="btn-group">
+        <button type="button" id="btnPdf" class="btn-pdf">📄 PDF Laporan</button>
+        <button type="button" id="btnWa" class="btn-wa">📲 Hantar WhatsApp</button>
+    </div>
+
+    <div class="stats">
+        <span id="extractCount">Hasil Tapisan Semasa: 0 kontena</span>
+        <span id="savedLotsCount">Lot Tersimpan: 0</span>
+    </div>
+
+    <ul id="previewList">
+        <li class="empty-msg">Belum ada nombor ditapis. Pilih PDF atau paste teks di atas.</li>
+    </ul>
+</div>
+
+<!-- Elemen tersembunyi untuk PDF Laporan -->
+<div id="pdfContent">
+    <h3 class="pdf-title" id="pdfTitle">SENARAI NOMBOR KONTENA</h3>
+    <p class="pdf-date" id="pdfDate"></p>
+    <table class="pdf-table">
+        <thead>
+            <tr>
+                <th class="pdf-th-no">No.</th>
+                <th class="pdf-th-num">Nombor Kontena</th>
+            </tr>
+        </thead>
+        <tbody id="pdfTableBody"></tbody>
+    </table>
+    <p class="pdf-footer">Created by Rahman Azhar</p>
+</div>
+
+<script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App 2: Carian Pantas Kontena</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#09090b">
+    <link rel="icon" type="image/png" href="./carikon.png">
+    <link rel="apple-touch-icon" href="./carikon.png">
+    <link rel="stylesheet" href="css/carian.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <div>
+            <h2>🔍 App 2: Carian Kontena</h2>
+            <div class="subtitle">Tema Red, Orange & Black</div>
+        </div>
+        <div class="creator-tag">
+            Created by<br><strong>Rahman Azhar</strong>
+        </div>
+    </div>
+
+    <!-- Butang Pintas ke App 1 -->
+    <div class="nav-link-box" id="navToApp1">
+        <a href="index.html">📦 Buka App 1 (Ekstrak & Tambah Lot) ➔</a>
+    </div>
+
+    <!-- SKRIN 1: SENARAI LOT -->
+    <div id="lotsView">
+        <div id="lotsContainer"></div>
+    </div>
+
+    <!-- SKRIN 2: CARIAN & CHECKLIST DALAM LOT -->
+    <div id="detailView" class="hidden">
+        <button type="button" id="btnBackToLots" class="btn-back">⬅️ Kembali ke Senarai Lot</button>
+
+        <div class="search-wrapper">
+            <div id="activeLotTitle" class="active-lot-title"></div>
+            <div class="search-box-container">
+                <input type="text" id="searchInput" class="search-box" placeholder="Taip 4 digit / huruf...">
+                <button type="button" id="btnClearSearch" class="clear-btn">✕</button>
+            </div>
+            <div class="stats-bar">
+                <span id="lotStats">Jumlah: 0</span>
+                <span id="checkedStats" class="checked-stats">Selesai: 0</span>
+            </div>
+        </div>
+
+        <ul id="containerList" class="container-list"></ul>
+    </div>
+</div>
+
+<script src="js/carian.js"></script>
+</body>
+</html>

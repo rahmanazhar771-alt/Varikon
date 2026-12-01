@@ -1,0 +1,366 @@
+:root {
+    --bg-carbon: #050508;
+    --bg-card: rgba(18, 18, 24, 0.9);
+    --bg-card-hover: rgba(26, 26, 35, 0.96);
+    --border-line: rgba(255, 255, 255, 0.08);
+    --text-primary: #f8fafc;
+    --text-secondary: #a1a1aa;
+    --orange: #f97316;
+    --orange-glow: #fb923c;
+    --orange-dark: #ea580c;
+    --red: #ef4444;
+    --red-dark: #dc2626;
+    --emerald: #10b981;
+    --mint: #34d399;
+    --mint-soft: #6ee7b7;
+    --checked-bg: rgba(6, 78, 59, 0.55);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-carbon);
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.13), transparent 45%),
+        radial-gradient(circle at 90% 18%, rgba(239, 68, 68, 0.08), transparent 38%);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 16px;
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.header-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-line);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: -0.01em;
+    text-shadow: 0 0 18px rgba(249, 115, 22, 0.25);
+}
+
+.subtitle {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 3px;
+}
+
+.creator-tag {
+    font-size: 11px;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    padding: 5px 9px;
+    border-radius: 8px;
+    text-align: right;
+    border: 1px solid var(--border-line);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.creator-tag strong {
+    color: var(--orange-glow);
+}
+
+/* Butang Pintas ke App 1 */
+.nav-link-box {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.09), rgba(18, 18, 24, 0.92));
+    border: 1px dashed rgba(239, 68, 68, 0.6);
+    padding: 11px 12px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 16px;
+    transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.nav-link-box:hover {
+    border-color: var(--orange-glow);
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.14);
+    transform: translateY(-1px);
+}
+
+.nav-link-box a {
+    color: var(--orange-glow);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* Skrin Senarai Lot */
+.lot-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-line);
+    border-left: 4px solid var(--orange);
+    border-radius: 12px;
+    padding: 14px 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+}
+
+.lot-card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(249, 115, 22, 0.35);
+    transform: translateY(-1px);
+}
+
+.lot-info {
+    flex: 1;
+    cursor: pointer;
+}
+
+.lot-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.lot-meta {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.lot-meta-done {
+    color: var(--mint);
+    font-weight: 600;
+}
+
+.lot-actions {
+    display: flex;
+    gap: 6px;
+}
+
+button {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    color: #ffffff;
+    transition: transform 0.14s ease, filter 0.18s ease;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.btn-edit {
+    background-color: #27272a;
+}
+
+.btn-del {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+}
+
+.btn-back {
+    background: var(--bg-card);
+    border: 1px solid var(--border-line);
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    display: inline-block;
+    color: var(--orange-glow);
+}
+
+/* Skrin Dalam Lot (Carian & Checklist) */
+.active-lot-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--orange-glow);
+    margin-bottom: 7px;
+}
+
+.search-wrapper {
+    position: sticky;
+    top: 0;
+    background: rgba(5, 5, 8, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 8px 0 12px 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 8px;
+}
+
+.search-box-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-box {
+    width: 100%;
+    padding: 12px 42px 12px 14px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: 0.04em;
+    border: 1.5px solid rgba(249, 115, 22, 0.7);
+    border-radius: 10px;
+    background: var(--bg-card);
+    color: #ffffff;
+    text-transform: uppercase;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22), 0 0 22px rgba(249, 115, 22, 0.16);
+}
+
+.clear-btn {
+    position: absolute;
+    right: 10px;
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #ffffff;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+}
+
+.stats-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.checked-stats {
+    color: var(--mint);
+    font-weight: 700;
+}
+
+.container-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.container-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-line);
+    border-radius: 10px;
+    padding: 10px 13px;
+    margin-bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.container-item:hover {
+    border-color: rgba(249, 115, 22, 0.3);
+}
+
+.container-item.checked {
+    background: var(--checked-bg);
+    border-color: rgba(16, 185, 129, 0.55);
+}
+
+.container-number {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    flex: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.container-item.checked .container-number {
+    color: var(--mint-soft);
+    text-decoration: line-through;
+    opacity: 0.9;
+}
+
+.highlight {
+    background-color: var(--orange);
+    color: #050508;
+    padding: 1px 3px;
+    border-radius: 3px;
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.45);
+}
+
+.item-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.btn-copy {
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    padding: 6px 11px;
+    font-size: 11.5px;
+    color: #09090b;
+}
+
+.btn-copy.copied {
+    background: linear-gradient(135deg, var(--mint), var(--emerald));
+    color: #04130d;
+}
+
+.btn-check {
+    background: #27272a;
+    padding: 6px 11px;
+    font-size: 12px;
+}
+
+.container-item.checked .btn-check {
+    background: linear-gradient(135deg, var(--mint), var(--emerald));
+    color: #04130d;
+}
+
+.empty-msg {
+    text-align: center;
+    padding: 25px 15px;
+    color: #71717a;
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    font-size: 13px;
+}
